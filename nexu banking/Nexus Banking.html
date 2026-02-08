@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Banking | The Financial Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #0066CC;
+            --dark-blue: #004C99;
+            --light-blue: #E6F2FF;
+            --accent-gold: #FFC107;
+            --success-green: #28A745;
+            --danger-red: #DC3545;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --bg-light: #F8F9FA;
+            --border-color: #E0E0E0;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: white;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .notification-badge {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent-gold);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Main Layout */
+        .main-container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            gap: 2rem;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            flex: 0 0 250px;
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            height: fit-content;
+            position: sticky;
+            top: 90px;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 10px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+        }
+
+        .nav-link i {
+            font-size: 1.2rem;
+            width: 24px;
+        }
+
+        /* Main Content */
+        .content {
+            flex: 1;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .welcome-text h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-text p {
+            opacity: 0.9;
+        }
+
+        /* Balance Card */
+        .balance-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .balance-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .balance-title {
+            font-size: 1.2rem;
+            color: var(--text-light);
+        }
+
+        .eye-toggle {
+            background: none;
+            border: none;
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .balance-amount {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .interest-display {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--success-green);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .interest-display i {
+            animation: subtlePulse 2s infinite;
+        }
+
+        @keyframes subtlePulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .balance-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--dark-blue);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-blue);
+            border: 1px solid var(--primary-blue);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--light-blue);
+        }
+
+        /* Services Grid */
+        .services-section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-blue);
+        }
+
+        .service-name {
+            font-weight: 600;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .feature-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--light-blue);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+        }
+
+        /* Community Feed */
+        .community-feed {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .feed-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .feed-item {
+            display: flex;
+            gap: 15px;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .feed-item:last-child {
+            border-bottom: none;
+        }
+
+        .feed-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--light-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-weight: bold;
+        }
+
+        .feed-content h4 {
+            margin-bottom: 5px;
+        }
+
+        .feed-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .feed-action-btn {
+            background: none;
+            border: none;
+            color: var(--primary-blue);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Partners Section */
+        .partners-section {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .partners-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .partner-logo {
+            width: 120px;
+            height: 60px;
+            background-color: var(--bg-light);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-blue);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .security-badge {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 1rem;
+            color: #90CAF9;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            .main-container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                position: static;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .balance-amount {
+                font-size: 2.5rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-container {
+                padding: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .balance-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Confetti effect for interest display */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent-gold);
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        /* Modal for KYC */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1001;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        .kyc-progress {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .kyc-step {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--text-light);
+        }
+
+        .kyc-step.active {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-university"></i>
+                    Nexus Banking
+                </div>
+                <div class="tagline">Your Financial Home</div>
+            </div>
+            <div class="user-actions">
+                <div class="notification-badge">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar">JD</div>
+                    <div>
+                        <div class="user-name">John Doe</div>
+                        <div class="user-status">Verified</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>Transfers</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-bolt"></i>
+                        <span>Bill Payments</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-piggy-bank"></i>
+                        <span>Savings Goals</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Financial Insights</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-users"></i>
+                        <span>Community</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content">
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h1>Good Morning, John</h1>
+                    <p>Welcome to your financial home. Your funds grew while you slept.</p>
+                </div>
+            </div>
+
+            <!-- Balance Card -->
+            <div class="balance-card" id="balanceCard">
+                <div class="balance-header">
+                    <h2 class="balance-title">Your Balance</h2>
+                    <button class="eye-toggle" id="eyeToggle">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+                <div class="balance-amount" id="balanceAmount">₦ 542,680.50</div>
+                <div class="interest-display">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>Today's interest accrued: ₦47.82</span>
+                </div>
+                <p style="color: var(--text-light); margin-bottom: 1.5rem;">
+                    ≈0.041% credited daily — 15% annualized — visible, accessible, compounding.
+                </p>
+                <div class="balance-actions">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Add Money
+                    </button>
+                    <button class="btn btn-outline">
+                        <i class="fas fa-paper-plane"></i>
+                        Send Money
+                    </button>
+                    <button class="btn btn-outline">
+                        <i class="fas fa-download"></i>
+                        Withdraw
+                    </button>
+                    <button class="btn btn-outline">
+                        <i class="fas fa-bullseye"></i>
+                        Set Goals
+                    </button>
+                </div>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="services-section">
+                <h2 class="section-title">Daily Necessities</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="service-name">Airtime & Data</div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="service-name">Electricity</div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-tv"></i>
+                        </div>
+                        <div class="service-name">Cable TV</div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="service-name">Food Order</div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="service-name">Ride Hailing</div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="service-name">Shopping</div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-file-invoice"></i>
+                        </div>
+                        <div class="service-name">Pay Bills</div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="service-name">More</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <h3>Daily Tasks & Reminders</h3>
+                    </div>
+                    <p>To-do list on your home feed — drag, check, celebrate with confetti.</p>
+                    <div style="margin-top: 1rem;">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Complete KYC verification</span>
+                            <button class="btn btn-primary" style="padding: 5px 10px; font-size: 0.8rem;" id="kycBtn">Start</button>
+                        </div>
+                        <div style="display: flex; align-items: center; justify-content: space-between;">
+                            <span>Set up auto-savings</span>
+                            <i class="fas fa-check-circle" style="color: var(--success-green);"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3>Savings Goals</h3>
+                    </div>
+                    <p>Auto-roundups, auto-save triggers with progress tracking.</p>
+                    <div style="margin-top: 1rem;">
+                        <div style="margin-bottom: 0.5rem;">
+                            <div style="display: flex; justify-content: space-between;">
+                                <span>New Laptop</span>
+                                <span>68%</span>
+                            </div>
+                            <div style="height: 8px; background-color: var(--border-color); border-radius: 4px; margin-top: 5px;">
+                                <div style="width: 68%; height: 100%; background-color: var(--primary-blue); border-radius: 4px;"></div>
+                            </div>
+                            <small>₦68,000 of ₦100,000</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-header">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <h3>Financial Insights</h3>
+                    </div>
+                    <p>Auto-categorized expenses, spending limits, weekly summaries.</p>
+                    <div style="margin-top: 1rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>Food & Dining</span>
+                            <span>₦24,500</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>Transportation</span>
+                            <span>₦18,200</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span>Shopping</span>
+                            <span>₦42,300</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Community Feed -->
+            <div class="community-feed">
+                <div class="feed-header">
+                    <h2 class="section-title">Community Lounge</h2>
+                    <button class="btn btn-outline">
+                        <i class="fas fa-plus"></i>
+                        Share Win
+                    </button>
+                </div>
+                <div class="feed-item">
+                    <div class="feed-avatar">AO</div>
+                    <div class="feed-content">
+                        <h4>Adebayo Olawale</h4>
+                        <p>Just hit my 100-day savings streak! Nexus Banking's auto-save feature made it so easy. 🎉</p>
+                        <div class="feed-actions">
+                            <button class="feed-action-btn">
+                                <i class="fab fa-whatsapp"></i> Share
+                            </button>
+                            <button class="feed-action-btn">
+                                <i class="fab fa-twitter"></i> Tweet
+                            </button>
+                            <button class="feed-action-btn">
+                                <i class="fab fa-telegram"></i> Post
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="feed-item">
+                    <div class="feed-avatar">CK</div>
+                    <div class="feed-content">
+                        <h4>Chinwe Kalu</h4>
+                        <p>Used Nexus to pay my electricity bill and order lunch all in one app. The convenience is unreal! ⚡🍱</p>
+                        <div class="feed-actions">
+                            <button class="feed-action-btn">
+                                <i class="fab fa-whatsapp"></i> Share
+                            </button>
+                            <button class="feed-action-btn">
+                                <i class="fab fa-youtube"></i> Shorts
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Partners Section -->
+            <div class="partners-section">
+                <h2 class="section-title">Powered By Our Trusted Partners</h2>
+                <div class="partners-grid">
+                    <div class="partner-logo">Monnify</div>
+                    <div class="partner-logo">Remita</div>
+                    <div class="partner-logo">Cowrywise</div>
+                    <div class="partner-logo">VTpass</div>
+                    <div class="partner-logo">Chowdeck</div>
+                    <div class="partner-logo">Jumia</div>
+                    <div class="partner-logo">Bolt</div>
+                    <div class="partner-logo">inDrive</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+            <a href="#">Support</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+        <div class="security-badge">
+            <i class="fas fa-shield-alt"></i>
+            <span>Secured by Monnify & CBN-licensed partners</span>
+        </div>
+        <p style="margin-top: 1.5rem; color: #90CAF9;">© 2026 Nexus Banking. All rights reserved.</p>
+    </footer>
+
+    <!-- KYC Modal -->
+    <div class="modal" id="kycModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Complete Your KYC Verification</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="kyc-progress">
+                <div class="kyc-step active">1</div>
+                <div class="kyc-step">2</div>
+                <div class="kyc-step">3</div>
+            </div>
+            <form id="kycForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="idType">Government Issued ID</label>
+                    <select id="idType" required>
+                        <option value="">Select ID Type</option>
+                        <option value="national_id">National ID</option>
+                        <option value="passport">International Passport</option>
+                        <option value="driver_license">Driver's License</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="idNumber">ID Number</label>
+                    <input type="text" id="idNumber" required>
+                </div>
+                <div class="form-group">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Continue</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const eyeToggle = document.getElementById('eyeToggle');
+        const balanceAmount = document.getElementById('balanceAmount');
+        const balanceCard = document.getElementById('balanceCard');
+        const kycBtn = document.getElementById('kycBtn');
+        const kycModal = document.getElementById('kycModal');
+        const closeModal = document.getElementById('closeModal');
+        const kycForm = document.getElementById('kycForm');
+        
+        let balanceVisible = true;
+        
+        // Toggle balance visibility
+        eyeToggle.addEventListener('click', function() {
+            balanceVisible = !balanceVisible;
+            
+            if (balanceVisible) {
+                balanceAmount.textContent = '₦ 542,680.50';
+                eyeToggle.innerHTML = '<i class="fas fa-eye"></i>';
+            } else {
+                balanceAmount.textContent = '•••••••••';
+                eyeToggle.innerHTML = '<i class="fas fa-eye-slash"></i>';
+            }
+        });
+        
+        // Create confetti effect for interest display
+        function createConfetti() {
+            for (let i = 0; i < 20; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = i % 2 === 0 ? '#FFC107' : '#FF5722';
+                confetti.style.width = Math.random() * 10 + 5 + 'px';
+                confetti.style.height = confetti.style.width;
+                balanceCard.appendChild(confetti);
+                
+                // Animate confetti
+                setTimeout(() => {
+                    confetti.style.opacity = '1';
+                    confetti.style.transform = `translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px)`;
+                }, 10);
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 1000);
+            }
+        }
+        
+        // Trigger confetti on load (simulating interest accrual)
+        window.addEventListener('load', function() {
+            setTimeout(createConfetti, 1000);
+        });
+        
+        // KYC Modal functionality
+        kycBtn.addEventListener('click', function() {
+            kycModal.style.display = 'flex';
+        });
+        
+        closeModal.addEventListener('click', function() {
+            kycModal.style.display = 'none';
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target === kycModal) {
+                kycModal.style.display = 'none';
+            }
+        });
+        
+        // Form submission
+        kycForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('KYC details submitted successfully! Our team will review your information.');
+            kycModal.style.display = 'none';
+            
+            // Update the KYC task in the UI
+            const kycTask = document.querySelector('.btn#kycBtn').parentElement;
+            kycTask.innerHTML = `
+                <span>Complete KYC verification</span>
+                <i class="fas fa-check-circle" style="color: var(--success-green); font-size: 1.2rem;"></i>
+            `;
+        });
+        
+        // Service cards click functionality
+        const serviceCards = document.querySelectorAll('.service-card');
+        serviceCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const serviceName = this.querySelector('.service-name').textContent;
+                alert(`Opening ${serviceName} service...`);
+            });
+        });
+        
+        // Simulate interest update every 5 seconds
+        setInterval(() => {
+            const interestDisplay = document.querySelector('.interest-display span');
+            const randomInterest = (Math.random() * 0.5 + 47.5).toFixed(2);
+            interestDisplay.textContent = `Today's interest accrued: ₦${randomInterest}`;
+            
+            // Occasionally trigger confetti
+            if (Math.random() > 0.7) {
+                createConfetti();
+            }
+        }, 5000);
+    </script>
+</body>
+</html>
